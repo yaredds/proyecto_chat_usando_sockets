@@ -23,11 +23,15 @@ class ChatCliente:
         if not self.usuario:
             return
 
-        self.ip_servidor = simpledialog.askstring("Servidor", "IP del Servidor (deja en blanco para modo local):", parent=self.login_window)
-        if not self.ip_servidor:
+        direccion = simpledialog.askstring("Servidor", "Dirección del Servidor (ej. IP:PUERTO o deja en blanco para local):", parent=self.login_window)
+        if not direccion:
             self.ip_servidor = '127.0.0.1'
-            
-        self.puerto_servidor = 8000
+            self.puerto_servidor = 8000
+        else:
+            # Soporta formato "IP" (usa puerto por defecto 8000) o "IP:PUERTO" (para Ngrok)
+            partes = direccion.split(':')
+            self.ip_servidor = partes[0]
+            self.puerto_servidor = int(partes[1]) if len(partes) > 1 else 8000
 
         self.login_window.destroy() # Destruir ventana temporal
 
