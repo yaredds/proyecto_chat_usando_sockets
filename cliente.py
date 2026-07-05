@@ -28,7 +28,7 @@ class ChatCliente:
         if not self.usuario:
             return
 
-        direccion = simpledialog.askstring("Servidor", "IP del Servidor (deja en blanco para local):", parent=self.login_window)
+        direccion = simpledialog.askstring("Servidor", "IP del Servidor en tu red WiFi (deja en blanco si es en tu misma PC):", parent=self.login_window)
         if not direccion:
             self.ip_servidor = '127.0.0.1'
             self.puerto_servidor = 8000
@@ -160,17 +160,17 @@ class ChatCliente:
         self.text_area.config(state='normal')
         self.text_area.insert('end', "\n\n", "espacio")
         
-        # Mostrar el nombre si no es mío
-        if tag_alineacion == "otros":
-            self.text_area.insert('end', f"  {nombre_usuario}  \n", "otros_nombre")
-            
         # Convertir a PhotoImage
         tk_img = ImageTk.PhotoImage(pil_image)
         self.imagenes_referencia.append(tk_img) # Guardar referencia para que Tkinter no lo borre
         
         if tag_alineacion == "yo":
+            # Insertar un espacio invisible con el tag 'yo' fuerza a que la línea se alinee a la derecha
+            self.text_area.insert('end', " ", "yo")
             self.text_area.image_create('end', image=tk_img, padx=5, pady=5)
         else:
+            # Mostrar el nombre si no es mío
+            self.text_area.insert('end', f"  {nombre_usuario}  \n", "otros_nombre")
             # Truco para darle fondo a la imagen (burbuja blanca)
             self.text_area.insert('end', "  ", "otros")
             self.text_area.image_create('end', image=tk_img, padx=5, pady=5)

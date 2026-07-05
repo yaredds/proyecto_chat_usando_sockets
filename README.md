@@ -1,6 +1,6 @@
 # 💬 Proyecto de Chat Avanzado con Sockets (Python)
 
-Este es un proyecto universitario de redes (laboratorio) que demuestra cómo construir una aplicación de chat Cliente-Servidor utilizando **Sockets puros (TCP)** en Python.
+Este es un proyecto universitario de redes (laboratorio) que demuestra cómo construir una aplicación de chat Cliente-Servidor utilizando **Sockets puros (TCP)** en Python para redes locales (LAN).
 
 A diferencia de un chat básico de texto, este proyecto implementa **envío de imágenes** empaquetando datos en formato JSON y gestionando la red mediante "Message Framing" (control de tamaño de paquetes) e Hilos (`threading`) para lograr simultaneidad (enviar y recibir al mismo tiempo sin esperas).
 
@@ -24,9 +24,9 @@ Para ejecutar este proyecto, solo necesitas Python instalado en tu computadora y
 
 ---
 
-## 📖 Guía de Uso Local (En tu misma computadora o WiFi)
+## 📖 Guía de Uso Local (En tu propia computadora)
 
-Para probarlo rápido en tu casa sin salir a internet:
+Si quieres hacer pruebas tú solo en tu computadora sin usar otra PC:
 
 1. **Inicia el Servidor:**
    Abre una terminal en esta carpeta y ejecuta:
@@ -41,30 +41,23 @@ Para probarlo rápido en tu casa sin salir a internet:
    python cliente.py
    ```
    - La aplicación te pedirá tu "Nombre de Perfil".
-   - Luego te pedirá la **IP del Servidor**. Si estás probando en tu misma computadora, **déjalo en blanco** y presiona Enter. (Por defecto usará la conexión local `127.0.0.1`).
-   - *Nota: ¡No tienes que modificar el código fuente para conectarte! La propia interfaz gráfica te pedirá que escribas la IP a la que te quieres conectar.*
+   - Luego te pedirá la **IP del Servidor**. Como estás probando en tu misma computadora, **déjalo en blanco** y presiona Enter. (Por defecto usará la conexión local `127.0.0.1`).
+   - Puedes abrir tantas ventanas de `cliente.py` como quieras en tu PC, todas se conectarán al mismo chat.
 
 ---
 
-## 🌍 Guía de Uso a Distancia (A través de Internet)
+## 📡 Guía de Uso en Red Local (LAN / WiFi)
 
-Si quieres chatear con amigos en otras ciudades, la persona que ejecuta el `servidor.py` (el anfitrión) tiene dos opciones para abrir su conexión al mundo:
+Si estás en el laboratorio de la universidad o en tu casa y quieres que **otras computadoras conectadas al mismo WiFi** entren a tu chat:
 
-### Opción 1: Usando una VPN Virtual (Recomendado y Gratis)
-Es la forma más sencilla para proyectos estudiantiles.
-1. El anfitrión y los clientes descargan [Radmin VPN](https://www.radmin-vpn.com/es/) o Hamachi.
-2. El anfitrión crea una red con nombre y contraseña, y los clientes se unen a ella.
-3. Radmin le asignará al anfitrión una IP virtual (ejemplo: `26.15.20.100`).
-4. El anfitrión ejecuta `python servidor.py`.
-5. Los clientes ejecutan `python cliente.py` y cuando les pida la IP del servidor, escriben esa IP virtual (`26.15.20.100`). ¡Y listo!
+1. **En la computadora que será el Servidor (Anfitrión):**
+   - Ejecuta `python servidor.py`.
+   - Abre una terminal (CMD o PowerShell) y escribe el comando `ipconfig`.
+   - Busca el número que dice **Dirección IPv4** (por ejemplo, `192.168.1.15`). Esa es tu IP en la red local.
 
-### Opción 2: Usando Ngrok (Requiere permisos/tarjeta)
-Si no quieres que tus amigos descarguen Radmin, tú (el anfitrión) puedes usar Ngrok para crear un túnel.
-1. Descarga Ngrok y regístrate en su web. 
-   > **Nota Importante:** Ngrok ahora exige vincular una tarjeta de crédito/débito en tu cuenta para usar sus túneles TCP como medida antispam (no te cobran, pero piden el permiso por seguridad).
-2. Abre la terminal, loguéate con tu token de la web, y ejecuta:
-   ```bash
-   ngrok tcp 8000
-   ```
-3. Ngrok te dará una dirección pública (ejemplo: `2.tcp.ngrok.io:14567`).
-4. Tus amigos ejecutan `cliente.py` y escriben exactamente esa dirección cuando se las pida.
+2. **En las otras computadoras (Clientes):**
+   - Descargan esta misma carpeta del proyecto.
+   - Ejecutan `python cliente.py`.
+   - Cuando la interfaz gráfica les pida la "IP del Servidor", **escriben la Dirección IPv4** que encontró el anfitrión (ej. `192.168.1.15`).
+
+¡Y listo! Se comunicarán a través de los Sockets usando la red local sin necesidad de modificar ni una sola línea de código fuente.
