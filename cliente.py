@@ -22,6 +22,11 @@ FUENTE_TITULO = ("Segoe UI", 14, "bold")
 class ChatCliente:
     def __init__(self):
         self.login_window = tk.Tk()
+        try:
+            icono = tk.PhotoImage(file='logo.png')
+            self.login_window.iconphoto(False, icono)
+        except:
+            pass
         self.login_window.withdraw()
 
         self.usuario = simpledialog.askstring("Perfil", "Tu nombre:", parent=self.login_window)
@@ -86,6 +91,11 @@ class ChatCliente:
     def crear_interfaz(self):
         self.win = tk.Tk()
         self.win.title("Chat Avanzado con Imágenes")
+        try:
+            icono = tk.PhotoImage(file='logo.png')
+            self.win.iconphoto(False, icono)
+        except:
+            pass
         self.win.geometry("500x700")
         self.win.configure(bg=COLOR_FONDO)
 
