@@ -1,6 +1,6 @@
 # 💬 Proyecto de Chat Avanzado con Sockets (Python)
 
-Este es un proyecto universitario de redes (laboratorio) que demuestra cómo construir una aplicación de chat Cliente-Servidor utilizando **Sockets puros (TCP)** en Python para redes locales (LAN).
+Este es un proyecto universitario de Sistemas Operativos (laboratorio) que demuestra cómo construir una aplicación de chat Cliente-Servidor utilizando **Sockets puros (TCP)** en Python para redes locales (LAN).
 
 A diferencia de un chat básico de texto, este proyecto implementa **envío de imágenes** empaquetando datos en formato JSON y gestionando la red mediante "Message Framing" (control de tamaño de paquetes) e Hilos (`threading`) para lograr simultaneidad (enviar y recibir al mismo tiempo sin esperas).
 
